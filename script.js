@@ -1,5 +1,19 @@
 const publications = [
   {
+    venue: "ICLR'27",
+    title:
+      "Bayes Averaging or Over-Smoothing? Excessive Contraction in Time Series Forecasting",
+    type: "conference",
+    area: ["Workload Forecasting"],
+    quality: ["highlight"],
+    year: "2027",
+    authors: "Tiancheng Zhang (co-first author)",
+    abstract: "International Conference on Learning Representations (ICLR 2027).",
+    links: [
+      { label: "OpenReview", url: "https://openreview.net/forum?id=pv7nN90v3n" },
+    ],
+  },
+  {
     venue: "arXiv'26",
     title:
       "Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving",
