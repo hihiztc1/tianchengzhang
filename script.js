@@ -374,32 +374,60 @@ const themeToggle = document.querySelector(".theme-toggle");
 
 function syncThemeToggle() {
   const isDark = document.documentElement.dataset.theme === "dark";
-  themeToggle.innerHTML = `<span aria-hidden="true">${isDark ? "☀" : "☾"}</span>`;
   themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.setAttribute(
-    "aria-label",
-    isDark ? "Switch to light mode" : "Switch to dark mode"
-  );
+  themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+  themeToggle.setAttribute("aria-label", themeToggle.title);
 }
 
-function saveTheme(value) {
+function setTheme(dark) {
+  if (dark) document.documentElement.dataset.theme = "dark";
+  else delete document.documentElement.dataset.theme;
+  syncThemeToggle();
+}
+
+let followSystem = !savedTheme;
+systemDark.addEventListener("change", (event) => {
+  if (followSystem) setTheme(event.matches);
+});
+
+themeToggle.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  followSystem = false;
+  setTheme(dark);
   try {
-    localStorage.setItem("theme", value);
+    localStorage.setItem("theme", dark ? "dark" : "light");
   } catch {
     // Theme still switches even when storage is unavailable.
   }
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".nav");
+
+function setMenu(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  navigation.classList.toggle("open", open);
 }
 
-themeToggle.addEventListener("click", () => {
-  const isDark = document.documentElement.dataset.theme === "dark";
-  if (isDark) {
-    delete document.documentElement.dataset.theme;
-    saveTheme("light");
-  } else {
-    document.documentElement.dataset.theme = "dark";
-    saveTheme("dark");
+menuToggle.addEventListener("click", () => {
+  const open = !navigation.classList.contains("open");
+  setMenu(open);
+  if (open) navigation.querySelector("a").focus({ preventScroll: true });
+});
+navigation.addEventListener("focusout", (event) => {
+  const next = event.relatedTarget;
+  if (next && next !== menuToggle && !navigation.contains(next)) {
+    setMenu(false);
   }
-  syncThemeToggle();
+});
+document.addEventListener("click", (event) => {
+  if (!menuToggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navigation.classList.contains("open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
