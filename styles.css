@@ -465,34 +465,60 @@ p {
   gap: 14px;
 }
 
+.service-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--body-text);
+  font-size: 15px;
+}
+
+.service-role svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-list + .service-role {
+  margin-top: 22px;
+}
+
 .service-list {
-  display: grid;
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .service-list li {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 12px 14px;
+  gap: 9px;
+  max-width: 100%;
+  padding: 7px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.service-list span {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.service-list strong {
-  flex: none;
-  color: var(--muted);
+.service-list time {
+  padding-left: 9px;
+  border-left: 1px solid var(--control-line);
+  color: var(--green);
   font-size: 13px;
+  line-height: 1;
 }
 
 .publication-card {
@@ -668,12 +694,6 @@ p {
     gap: 6px;
   }
 
-  .service-list li {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
-  }
-
   .publication-header,
   .publication-title,
   .section-title-row,
@@ -716,5 +736,17 @@ p {
   .filter-row span {
     width: 100%;
   }
+}
 
+@media (max-width: 365px) {
+  .service-list li {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .service-list time {
+    padding-left: 6px;
+    font-size: 12px;
+  }
 }
