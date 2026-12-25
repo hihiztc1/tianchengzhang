@@ -247,8 +247,7 @@ a:hover {
   margin-top: 24px;
 }
 
-.profile-links a,
-.button {
+.profile-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -482,10 +481,6 @@ p {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.service-list + .service-role {
-  margin-top: 22px;
 }
 
 .service-list {
