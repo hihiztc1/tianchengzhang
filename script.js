@@ -7,8 +7,10 @@ const publications = [
     area: ["Workload Forecasting"],
     quality: ["highlight"],
     year: "2027",
-    authors: "Tiancheng Zhang (co-first author)",
-    abstract: "International Conference on Learning Representations (ICLR 2027).",
+    authors:
+      "Linfeng Yuan*, Tiancheng Zhang*, Yangying Lai, Cheng Zhang, Xiaofei Wang",
+    abstract:
+      "International Conference on Learning Representations (ICLR 2027). * Equal Contribution.",
     links: [
       { label: "OpenReview", url: "https://openreview.net/forum?id=pv7nN90v3n" },
     ],
