@@ -5,7 +5,7 @@ const publications = [
       "Bayes Averaging or Over-Smoothing? Excessive Contraction in Time Series Forecasting",
     type: "conference",
     area: ["Workload Forecasting"],
-    quality: ["highlight"],
+    quality: ["highlight", "ccf-a"],
     year: "2027",
     authors:
       "Linfeng Yuan*, Tiancheng Zhang*, Yangying Lai, Cheng Zhang, Xiaofei Wang",
