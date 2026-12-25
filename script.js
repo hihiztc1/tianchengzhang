@@ -1,5 +1,38 @@
 const publications = [
   {
+    venue: "arXiv'26",
+    title:
+      "Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving",
+    type: "preprint",
+    area: ["LLM Serving"],
+    quality: [],
+    year: "2026",
+    authors: "Tiancheng Zhang, Yunfeng Zhao, Cheng Zhang, Xiaofei Wang",
+    abstract:
+      "Prism uses a single forward pass to guide prefill routing and predict output lengths for decode scheduling.",
+    links: [
+      { label: "arXiv:2612.14893", url: "https://arxiv.org/abs/2612.14893" },
+      { label: "PDF", url: "https://arxiv.org/pdf/2612.14893" },
+    ],
+  },
+  {
+    venue: "arXiv'26",
+    title:
+      "FineServe: A Fine-Grained Dataset and Characterization of Global LLM Serving Workloads",
+    type: "preprint",
+    area: ["LLM Serving"],
+    quality: [],
+    year: "2026",
+    authors:
+      "Tiancheng Zhang, Shaoyuan Huang, Mingyuan Wang, Yunfeng Zhao, Xiaofei Wang, Wenyu Wang",
+    abstract:
+      "FineServe pairs real-world traces from a global LLM marketplace with a workload generator for benchmarking multi-model serving systems.",
+    links: [
+      { label: "arXiv:2607.19349", url: "https://arxiv.org/abs/2607.19349" },
+      { label: "PDF", url: "https://arxiv.org/pdf/2607.19349" },
+    ],
+  },
+  {
     venue: "TNSM'25",
     title:
       "Delay-Aware and Energy-Efficient Integrated Optimization System for 5G Networks",
@@ -169,6 +202,7 @@ function matchesPublication(publication) {
     publication.year,
     publication.authors,
     publication.abstract,
+    ...(publication.links ?? []).map((link) => link.label),
     publication.quality.join(" "),
     publication.area.join(" "),
   ]
