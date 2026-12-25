@@ -141,9 +141,17 @@ p { margin: 0 0 14px; }
   background: var(--painting) 50% 61% / cover no-repeat;
   mask-image: linear-gradient(90deg, transparent, black 39%);
 }
+/* Carry the mountain texture under the text without cropping out the moon. */
+[data-theme="dark"] .seascape {
+  background:
+    linear-gradient(90deg, #0c2034b3, #0c203430 57%, transparent),
+    var(--painting) 14% 43% / 165% auto no-repeat var(--wash);
+}
 [data-theme="dark"] .seascape::before {
-  width: min(55%, 310px);
-  background-position: 50% 29%;
+  width: min(64%, 300px);
+  right: max(-3px, 25% - 150px);
+  background-position: 50% 30%;
+  mask-image: linear-gradient(90deg, transparent, black 24% 76%, transparent);
 }
 
 .page {
@@ -175,6 +183,13 @@ p { margin: 0 0 14px; }
   color: var(--ink);
   font: 600 28px/1.18 var(--serif);
   letter-spacing: -0.7px;
+}
+.profile-panel h1 span {
+  display: block;
+  margin: 8px 0 15px;
+  font: 500 19px/1.4 "Songti SC", SimSun, serif;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
 }
 .role, .affiliation { margin: 6px 0; font-size: 14px; line-height: 1.55; }
 .role { color: var(--ink); font-weight: 600; }
@@ -574,6 +589,13 @@ h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.4; }
     column-gap: 24px;
   }
   .avatar { grid-row: 1 / 6; width: 116px; height: 116px; margin: 0; }
+  .profile-panel h1 span {
+    display: inline-block;
+    margin: 0 0 0 6px;
+    text-indent: 0;
+    letter-spacing: 0.1em;
+    font-size: 16px;
+  }
   .role, .affiliation, .profile-email { margin: 2px 0; }
   .role span { display: inline; margin-left: 8px; }
   .profile-links { justify-content: flex-start; }
@@ -628,7 +650,10 @@ h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.4; }
   .seascape { min-height: 112px; margin-top: 16px; font-size: 18px; }
   .seascape span { width: 52%; }
   .seascape::before { width: 56%; }
-  [data-theme="dark"] .seascape::before { width: min(53%, 240px); }
+  [data-theme="dark"] .seascape::before {
+    width: min(58%, 240px);
+    right: max(-3px, 25% - 120px);
+  }
   .brand { font-size: 19px; gap: 7px; }
   .brand svg { width: 32px; }
   .site-header { gap: 6px; min-height: 58px; }
@@ -637,6 +662,7 @@ h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.4; }
   .affiliation, .profile-email, .profile-links { grid-column: 1 / -1; }
   .affiliation { margin-top: 14px; }
   .profile-panel h1 { font-size: 23px; }
+  .profile-panel h1 span { margin: 4px 0; display: block; }
   .role span { margin: 0; display: block; }
   .info-grid { grid-template-columns: 1fr; gap: 12px; }
   .info-grid div { display: grid; grid-template-columns: 92px 1fr; padding: 0; border: 0; }

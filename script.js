@@ -10,7 +10,7 @@ const publications = [
     authors:
       "Linfeng Yuan*, Tiancheng Zhang*, Yangying Lai, Cheng Zhang, Xiaofei Wang",
     abstract:
-      "International Conference on Learning Representations (ICLR 2027). * Equal Contribution.",
+      "International Conference on Learning Representations. CCF-A. * Equal Contribution.",
     links: [
       { label: "OpenReview", url: "https://openreview.net/forum?id=pv7nN90v3n" },
     ],
@@ -214,6 +214,7 @@ const searchInput = document.querySelector("#publicationSearch");
 function matchesPublication(publication) {
   const text = [
     publication.venue,
+    publication.venue.replace(/'(\d{2})$/, " 20$1"),
     publication.title,
     publication.year,
     publication.authors,
